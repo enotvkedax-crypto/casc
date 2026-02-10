@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const users = [
+        { id: 1, name: "Anna", age: 22, city: "Moscow", isActive: true },
+        { id: 2, name: "Oleg", age: 17, city: "Kazan", isActive: false },
+        { id: 3, name: "Ivan", age: 30, city: "Moscow", isActive: true },
+        { id: 4, name: "Maria", age: 25, city: "Sochi", isActive: false }
+        ];
+
+
+        function getActiveUsers(users){
+            return users.filter(function(user){
+                return user.isActive
+            })
+        }
+        console.log("1. Активные пользователи: ")
+        console.log(getActiveUsers(users))
+
+
+        
+        const getNameUsers = (users) => users.map(user=>user.name)
+        console.log("\n2. Имена всех пользователей:");
+        console.log(getNameUsers(users));
+
+
+
+        console.log("3. Поиск пользователя")
+        let id = parseInt(prompt("Введите id: "))
+        function findUserById(users, id){
+            const found = users.find(function(user){
+                return user.id==id;
+            });
+            if (found==null){
+                return null;
+            }
+            return found;
+        }
+        console.log(findUserById(users, id));
+
+
+
+        function getUsersStatistics(users){
+            const total=users.length;
+            const active = users.filter(function(user){
+                return user.isActive
+            }).length;
+            const inactive=total-active
+            return {
+                total: total,
+                active: active,
+                inactive: inactive
+            };
+        }
+        console.log("4. Подсчет статистики")
+        console.log(getUsersStatistics(users));
+
+
+
+
+        function getAverageAge(users){
+            const kolvo = users.length;
+            const sum = users.reduce(function(acc, current){
+                return acc+current.age 
+            }, 0);
+            const res = sum/kolvo;
+            return res
+        }
+        console.log("5. Средний возраст")
+        console.log(getAverageAge(users))
+
+
+
+
+        function groupUsersByCity(users){
+            const result={}
+            return users.reduce(function(acc, current){
+                let city=current.city
+                if (acc[city]==undefined){
+                    acc[city]=[]
+                }
+                acc[city].push(current)
+                return acc;
+            }, result);
+        }
+        console.log("6. Города")
+        console.log(groupUsersByCity(users))
+    </script>
+</body>
+</html>
+!
